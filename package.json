@@ -1,0 +1,10 @@
+{
+  "name": "smart-campus-cleanliness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Campus Cleanliness – LPU Drainage Management Portal (PID803 CA-3)",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  }
+}

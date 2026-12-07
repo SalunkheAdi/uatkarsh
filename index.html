@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Smart Campus Cleanliness – LPU Drainage & Gutter Management Portal (PID803 CA-3). Report issues, track maintenance, view schedules, and receive real-time campus notifications."/>
+  <meta name="theme-color" content="#15803d"/>
+  <title>Smart Campus Cleanliness – LPU Drainage Management</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     AUTH / LOGIN SCREEN
+     ══════════════════════════════════════════════════ -->
+<section class="auth-screen" id="authScreen">
+  <div class="auth-bg-shapes">
+    <div class="auth-orb orb-1"></div>
+    <div class="auth-orb orb-2"></div>
+    <div class="auth-orb orb-3"></div>
+  </div>
+
+  <div class="auth-wrapper">
+    <!-- Brand / Project Intro Panel -->
+    <div class="auth-brand-panel">
+      <div class="auth-brand-top">
+        <div class="auth-logo">
+          <span class="auth-logo-badge">🌿</span>
+          <div>
+            <strong>SmartCampus</strong>
+            <span>LPU Drainage Management</span>
+          </div>
+        </div>
+        <div class="auth-pill">🏫 Lovely Professional University · PID803 CA-3</div>
+        <h1>Cleaner Campus.<br/><span class="gradient-text">Smarter Drainage.</span></h1>
+        <p class="auth-lead">
+          A unified digital portal paired with removable slotted steel gutter covers to eliminate stagnant water, blockages, and foul odour across Blocks 36–38 &amp; Food Court areas.
+        </p>
+      </div>
+
+      <div class="auth-features">
+        <div class="auth-feat-item">
+          <span>📢</span>
+          <div>
+            <strong>Instant Issue Reporting</strong>
+            <small>Upload geo-tagged area photos &amp; urgency levels</small>
+          </div>
+        </div>
+        <div class="auth-feat-item">
+          <span>🔔</span>
+          <div>
+            <strong>Live Notification System</strong>
+            <small>Real-time alerts for status updates &amp; cleaning drives</small>
+          </div>
+        </div>
+        <div class="auth-feat-item">
+          <span>👷</span>
+          <div>
+            <strong>Dedicated Staff Portal</strong>
+            <small>Role-based maintenance queue &amp; campus alert broadcast</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-meta-footer">
+        <span>By <strong>Utkarsh Ramesh Shingade</strong> · Reg: 12304326 · Roll: 7</span>
+        <span>Product Design Studio-II</span>
+      </div>
+    </div>
+
+    <!-- Login / Register Card -->
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabLogin" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" id="tabRegister" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <!-- Role Switcher -->
+      <div class="role-toggle" id="roleToggle">
+        <button type="button" class="role-btn active" data-role="student">🎓 Student</button>
+        <button type="button" class="role-btn" data-role="staff">👷 Maintenance Staff</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginId" id="loginIdLabel">Registration No / Email</label>
+          <input type="text" id="loginId" class="form-control" placeholder="e.g. 12304326 or student@lpu.in" autocomplete="username" required/>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" autocomplete="current-password" required/>
+            <button type="button" class="toggle-pass" data-target="loginPassword" aria-label="Toggle password visibility">👁️</button>
+          </div>
+        </div>
+
+        <div class="auth-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" checked/>
+            <span>Keep me signed in</span>
+          </label>
+          <button type="button" class="link-btn" id="forgotPassBtn">Demo credentials?</button>
+        </div>
+
+        <div class="auth-error" id="loginError" role="alert" style="display:none;"></div>
+
+        <button type="submit" class="submit-btn full-width">
+          <span>Sign In to Portal</span>
+          <span>→</span>
+        </button>
+
+        <div class="demo-divider"><span>Quick One-Click Demo Access</span></div>
+
+        <div class="demo-btn-row">
+          <button type="button" class="demo-login-btn student" id="demoStudentBtn">
+            <span>🎓</span>
+            <div><strong>Student Demo</strong><small>ID: 12304326</small></div>
+          </button>
+          <button type="button" class="demo-login-btn staff" id="demoStaffBtn">
+            <span>👷</span>
+            <div><strong>Staff Demo</strong><small>ID: MAINT-001</small></div>
+          </button>
+        </div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form class="auth-form" id="registerForm" style="display:none;" novalidate>
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="e.g. Utkarsh Shingade" required/>
+        </div>
+        <div class="form-group">
+          <label for="regUserId" id="regIdLabel">LPU Registration No</label>
+          <input type="text" id="regUserId" class="form-control" placeholder="e.g. 12304326" required/>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Campus Email</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="name@lpu.in" required/>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Create Password</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" required/>
+            <button type="button" class="toggle-pass" data-target="regPassword" aria-label="Toggle password visibility">👁️</button>
+          </div>
+        </div>
+        <div class="auth-error" id="registerError" role="alert" style="display:none;"></div>
+        <button type="submit" class="submit-btn full-width">
+          <span>Create Account &amp; Enter</span>
+          <span>🚀</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     MAIN APPLICATION SHELL
+     ══════════════════════════════════════════════════ -->
+<div class="app-shell" id="appShell" style="display:none;">
+
+  <!-- ─── SIDE NAV ─── -->
+  <aside class="sidenav" id="sidenav">
+    <div class="sidenav-header">
+      <div class="app-logo">
+        <span class="logo-icon">🌿</span>
+        <div>
+          <span class="logo-text">SmartCampus</span>
+          <small class="logo-sub">LPU Drainage Portal</small>
+        </div>
+      </div>
+      <button class="close-nav" id="closeNav" aria-label="Close navigation">✕</button>
+    </div>
+
+    <div class="sidenav-user-card" id="sidenavUserCard">
+      <div class="user-avatar-circle" id="sideUserAvatar">🎓</div>
+      <div class="user-meta">
+        <strong id="sideUserName">Student</strong>
+        <span id="sideUserRole">Reg: 12304326</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active" data-page="home"><span class="nl-icon">🏠</span><span>Dashboard</span></a></li>
+      <li><a href="#" class="nav-link" data-page="report"><span class="nl-icon">📢</span><span>Report Problem</span></a></li>
+      <li><a href="#" class="nav-link" data-page="status"><span class="nl-icon">📋</span><span>Complaint Status</span><span class="nav-count-pill" id="navActiveCount">0</span></a></li>
+      <li><a href="#" class="nav-link" data-page="schedule"><span class="nl-icon">🗓️</span><span>Cleaning Schedule</span></a></li>
+      <li><a href="#" class="nav-link" data-page="staff"><span class="nl-icon">👷</span><span>Staff Portal</span><span class="nav-role-tag" id="staffRoleTag">Staff</span></a></li>
+      <li><a href="#" class="nav-link" data-page="feedback"><span class="nl-icon">⭐</span><span>Feedback</span></a></li>
+      <li><a href="#" class="nav-link" data-page="about"><span class="nl-icon">ℹ️</span><span>About Project</span></a></li>
+    </ul>
+
+    <div class="sidenav-bottom">
+      <button class="logout-btn" id="sideLogoutBtn">🚪 Sign Out</button>
+      <div class="sidenav-footer">
+        <p><strong>PID803 – CA-3</strong> · LPU</p>
+        <p>Utkarsh R. Shingade (12304326)</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN WORKSPACE ─── -->
+  <div class="main-area">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div>
+          <h1 class="top-bar-title" id="topBarTitle">Dashboard</h1>
+          <span class="top-bar-subtitle" id="topBarSubtitle">LPU Smart Campus Cleanliness</span>
+        </div>
+      </div>
+
+      <div class="top-bar-actions">
+        <button class="tb-pill-btn" id="enablePushBtn" title="Enable browser desktop alerts">
+          <span id="pushStatusDot" class="status-dot off"></span>
+          <span class="tb-btn-text" id="pushBtnLabel">Enable Alerts</span>
+        </button>
+
+        <button class="tb-pill-btn secondary" id="simulateNotifBtn" title="Simulate a live campus notification">
+          <span>⚡</span>
+          <span class="tb-btn-text">Test Alert</span>
+        </button>
+
+        <div class="notif-wrapper">
+          <button class="notification-bell" id="notifBell" aria-label="Notifications">
+            🔔
+            <span class="notif-badge" id="notifBadge">0</span>
+          </button>
+
+          <!-- NOTIFICATION PANEL -->
+          <div class="notif-panel" id="notifPanel" style="display:none;">
+            <div class="notif-panel-header">
+              <div>
+                <strong>Notifications</strong>
+                <span class="notif-unread-text" id="notifUnreadText">0 unread</span>
+              </div>
+              <div class="notif-header-actions">
+                <button type="button" class="notif-action-link" id="markAllReadBtn">Mark all read</button>
+                <button type="button" class="notif-action-link danger" id="clearNotifBtn">Clear</button>
+                <button type="button" class="notif-close-btn" id="closeNotif" aria-label="Close notifications">✕</button>
+              </div>
+            </div>
+
+            <div class="notif-filter-bar" id="notifFilterBar">
+              <button type="button" class="nf-chip active" data-nf="all">All</button>
+              <button type="button" class="nf-chip" data-nf="unread">Unread</button>
+              <button type="button" class="nf-chip" data-nf="complaint">Complaints</button>
+              <button type="button" class="nf-chip" data-nf="schedule">Schedule</button>
+              <button type="button" class="nf-chip" data-nf="alert">Alerts</button>
+            </div>
+
+            <div class="notif-list" id="notifList"></div>
+          </div>
+        </div>
+
+        <div class="user-menu-wrap">
+          <button class="user-chip" id="userChipBtn">
+            <span class="user-chip-avatar" id="topUserAvatar">🎓</span>
+            <span class="user-chip-name" id="topUserName">Student</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown" style="display:none;">
+            <div class="ud-header">
+              <strong id="udFullName">Utkarsh Shingade</strong>
+              <span id="udMeta">Student · 12304326</span>
+            </div>
+            <button type="button" class="ud-item" id="switchRoleBtn">🔄 Switch Account / Role</button>
+            <button type="button" class="ud-item danger" id="topLogoutBtn">🚪 Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE CONTAINER -->
+    <main class="page-container" id="pageContainer">
+
+      <!-- ══ PAGE: HOME / DASHBOARD ══ -->
+      <section class="page active" id="pageHome">
+        <div class="hero-section">
+          <div class="hero-bg-blur"></div>
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-badge">🏫 Lovely Professional University · Blocks 36–38</div>
+              <h2 class="hero-title">Smart Campus <span class="gradient-text">Cleanliness</span></h2>
+              <p class="hero-subtitle">Report drainage issues, monitor gutter cover maintenance, and receive live resolution alerts.</p>
+              <div class="hero-cta-row">
+                <button class="hero-btn primary" data-nav="report">+ Report a Problem</button>
+                <button class="hero-btn ghost" data-nav="status">Track Complaints</button>
+              </div>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card"><span class="stat-num" id="statResolved">0</span><span class="stat-label">Resolved</span></div>
+              <div class="stat-card"><span class="stat-num" id="statActive">0</span><span class="stat-label">Active</span></div>
+              <div class="stat-card"><span class="stat-num" id="statToday">0</span><span class="stat-label">Today</span></div>
+              <div class="stat-card"><span class="stat-num" id="statAvgRating">4.0</span><span class="stat-label">Avg Rating</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-banner" id="alertBanner">
+          <span class="alert-icon">⚠️</span>
+          <div class="alert-text">
+            <strong id="alertBannerTitle">Maintenance Alert</strong>
+            <p id="alertBannerBody">Scheduled cleaning – Block 36-38 area today at 4:00 PM</p>
+          </div>
+          <button class="alert-close" id="alertClose" aria-label="Dismiss alert">✕</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dash-col-main">
+            <div class="section-header-row">
+              <h3>Quick Actions</h3>
+              <span class="section-hint">Choose an action to begin</span>
+            </div>
+            <div class="quick-actions">
+              <button class="action-card" data-nav="report"><div class="action-icon-wrap red">📢</div><span>Report Problem</span><small>Submit issue + photo</small></button>
+              <button class="action-card" data-nav="status"><div class="action-icon-wrap blue">📋</div><span>Check Status</span><small>4-step tracker</small></button>
+              <button class="action-card" data-nav="schedule"><div class="action-icon-wrap green">🗓️</div><span>Schedule</span><small>Cleaning calendar</small></button>
+              <button class="action-card" data-nav="staff"><div class="action-icon-wrap orange">👷</div><span>Staff Portal</span><small>Maintenance queue</small></button>
+              <button class="action-card" data-nav="feedback"><div class="action-icon-wrap yellow">⭐</div><span>Feedback</span><small>Rate campus areas</small></button>
+              <button class="action-card" data-nav="about"><div class="action-icon-wrap purple">ℹ️</div><span>About Project</span><small>PID803 · CA-3</small></button>
+            </div>
+
+            <div class="section-header-row" style="margin-top:24px;">
+              <h3>Recent Complaints</h3>
+              <button class="link-btn" data-nav="status">View all →</button>
+            </div>
+            <div class="complaints-list" id="complaintsList"></div>
+          </div>
+
+          <aside class="dash-col-side">
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h3>📍 Campus Zone Monitor</h3>
+                <span class="live-chip">● Live</span>
+              </div>
+              <div class="zone-list" id="zoneList"></div>
+            </div>
+
+            <div class="panel-card" style="margin-top:16px;">
+              <div class="panel-card-header">
+                <h3>🔧 System Architecture</h3>
+              </div>
+              <div class="system-components">
+                <span class="component-tag physical">🔧 Removable Gutter Cover</span>
+                <span class="component-tag digital">📱 Digital Complaint Portal</span>
+                <span class="component-tag physical">🗑️ Dustbin Placement</span>
+                <span class="component-tag digital">🔔 Live Notification Center</span>
+                <span class="component-tag physical">💧 Drainage Flow Slots</span>
+                <span class="component-tag digital">👷 Role-Based Staff Portal</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ══ PAGE: REPORT PROBLEM ══ -->
+      <section class="page" id="pageReport">
+        <div class="page-header-inner">
+          <button class="back-btn" data-nav="home">← Back</button>
+          <div>
+            <h2>Report a Drainage or Cleanliness Problem</h2>
+            <p>Submitted reports notify maintenance supervisors immediately</p>
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="card-surface">
+            <form class="report-form" id="reportForm" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="locationSelect">📍 Select Location *</label>
+                  <select id="locationSelect" class="form-control" required>
+                    <option value="">— Choose location —</option>
+                    <option>Block 36 Backside</option>
+                    <option>Block 37 Backside</option>
+                    <option>Block 38 Backside</option>
+                    <option>Food Court Area</option>
+                    <option>Main Drain Corridor</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="problemType">🔍 Problem Type *</label>
+                  <select id="problemType" class="form-control" required>
+                    <option value="">— Select problem type —</option>
+                    <option>Bad Smell / Odour</option>
+                    <option>Stagnant Water</option>
+                    <option>Garbage in Gutter</option>
+                    <option>Overflowing Water</option>
+                    <option>Mosquitoes / Insects</option>
+                    <option>Blocked Drain</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>🚨 Urgency Level</label>
+                <div class="urgency-selector">
+                  <button type="button" class="urgency-btn active" data-value="Low">Low</button>
+                  <button type="button" class="urgency-btn" data-value="Medium">Medium</button>
+                  <button type="button" class="urgency-btn" data-value="High">High</button>
+                  <button type="button" class="urgency-btn critical" data-value="Critical">Critical</button>
+                </div>
+                <input type="hidden" id="urgencyLevel" value="Low"/>
+              </div>
+
+              <div class="form-group">
+                <label>📷 Upload Photograph (Optional)</label>
+                <div class="upload-zone" id="uploadZone">
+                  <div class="upload-icon">📸</div>
+                  <p>Click or drop a photo of the gutter / area</p>
+                  <span class="upload-hint">JPG, PNG, WEBP – max 5MB</span>
+                  <input type="file" id="photoUpload" accept="image/*" class="file-input"/>
+                </div>
+                <div class="photo-preview" id="photoPreview" style="display:none;">
+                  <img id="previewImg" src="" alt="Uploaded issue preview"/>
+                  <button type="button" class="remove-photo" id="removePhoto" aria-label="Remove photo">✕</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="description">📝 Problem Description *</label>
+                <textarea id="description" class="form-control" rows="4" placeholder="Describe the blockage, stagnant water, or odour in detail…" required></textarea>
+                <div class="char-count"><span id="charCount">0</span>/250</div>
+              </div>
+
+              <div class="form-group">
+                <label for="studentId">🎓 Reporter ID</label>
+                <input type="text" id="studentId" class="form-control" placeholder="e.g. 12304326"/>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <span class="btn-text">Submit Complaint</span>
+                <span class="btn-icon">🚀</span>
+              </button>
+            </form>
+
+            <div class="success-card" id="successCard" style="display:none;">
+              <div class="success-anim">✅</div>
+              <h3>Complaint Submitted!</h3>
+              <p>Your complaint has been logged and a live notification was sent to the Maintenance Team.</p>
+              <div class="success-id" id="successId"></div>
+              <div class="success-actions">
+                <button class="track-btn" id="trackBtn">Track Complaint</button>
+                <button class="back-btn" id="submitAnotherBtn">Submit Another</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel-card help-sidebar">
+            <h3>📌 Reporting Guidelines</h3>
+            <ul class="guide-list">
+              <li><strong>Exact Block:</strong> Specify whether the issue is behind Block 36, 37, 38, or Food Court.</li>
+              <li><strong>Critical Urgency:</strong> Use <em>Critical</em> for overflowing drains or severe mosquito breeding.</li>
+              <li><strong>Photo Evidence:</strong> Clear photos help maintenance teams bring the right tools &amp; gutter covers.</li>
+              <li><strong>Instant Tracking:</strong> You receive a unique <code>SCC-XXXX-XXX</code> tracking ID immediately.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ══ PAGE: COMPLAINT STATUS ══ -->
+      <section class="page" id="pageStatus">
+        <div class="page-header-inner">
+          <button class="back-btn" data-nav="home">← Back</button>
+          <div>
+            <h2>Complaint Status Tracker</h2>
+            <p>Search by ID, location, or filter by resolution stage</p>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-bar">
+            <input type="text" id="searchComplaint" class="form-control" placeholder="🔍 Search by ID (e.g. SCC-2611-001), location, or problem…"/>
+          </div>
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="All">All</button>
+            <button class="filter-tab" data-filter="Submitted">Submitted</button>
+            <button class="filter-tab" data-filter="Under Review">Under Review</button>
+            <button class="filter-tab" data-filter="In Progress">In Progress</button>
+            <button class="filter-tab" data-filter="Completed">Completed</button>
+          </div>
+        </div>
+
+        <div class="status-grid" id="statusList"></div>
+      </section>
+
+      <!-- ══ PAGE: CLEANING SCHEDULE ══ -->
+      <section class="page" id="pageSchedule">
+        <div class="page-header-inner">
+          <button class="back-btn" data-nav="home">← Back</button>
+          <div>
+            <h2>Cleaning &amp; Gutter Maintenance Schedule</h2>
+            <p>Interactive calendar and team roster</p>
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="card-surface">
+            <div class="month-nav">
+              <button id="prevMonth" aria-label="Previous month">‹</button>
+              <span id="currentMonth">December 2026</span>
+              <button id="nextMonth" aria-label="Next month">›</button>
+            </div>
+            <div class="mini-calendar" id="miniCalendar"></div>
+            <div class="cal-legend">
+              <span><i class="dot today"></i> Today</span>
+              <span><i class="dot event"></i> Scheduled Cleaning</span>
+            </div>
+
+            <!-- Staff-only Schedule Creator -->
+            <div class="staff-schedule-box" id="staffScheduleBox" style="display:none;">
+              <h4>➕ Add Cleaning Schedule (Staff)</h4>
+              <form id="addScheduleForm" class="inline-sched-form">
+                <input type="date" id="schedDate" class="form-control" required/>
+                <select id="schedLocation" class="form-control" required>
+                  <option value="">Select Area</option>
+                  <option>Block 36 Backside</option>
+                  <option>Block 37 Backside</option>
+                  <option>Block 38 Backside</option>
+                  <option>Food Court Area</option>
+                  <option>Main Drain Corridor</option>
+                </select>
+                <div class="form-row-2">
+                  <input type="text" id="schedTime" class="form-control" placeholder="e.g. 4:00 PM" required/>
+                  <select id="schedTeam" class="form-control">
+                    <option>Team A</option>
+                    <option>Team B</option>
+                    <option>Team C</option>
+                  </select>
+                </div>
+                <button type="submit" class="submit-btn">Add &amp; Notify Campus</button>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-header-row">
+              <h3>Upcoming Cleanings</h3>
+            </div>
+            <div class="schedule-list" id="scheduleList"></div>
+
+            <div class="section-header-row" style="margin-top:20px;">
+              <h3>Previous Cleaning Records</h3>
+            </div>
+            <div class="schedule-list" id="previousList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ PAGE: STAFF PORTAL ══ -->
+      <section class="page" id="pageStaff">
+        <div class="page-header-inner">
+          <button class="back-btn" data-nav="home">← Back</button>
+          <div>
+            <h2>Maintenance Staff Portal</h2>
+            <p>Manage assigned complaints &amp; broadcast campus alerts</p>
+          </div>
+        </div>
+
+        <!-- Shown if signed in as Student -->
+        <div class="staff-login-card" id="staffGateCard">
+          <div class="staff-avatar">👷</div>
+          <h3>Maintenance Staff Access Required</h3>
+          <p>You are currently signed in as a <strong>Student</strong>. Sign in with Staff credentials to update complaints and broadcast alerts.</p>
+          <div class="staff-inline-form">
+            <div class="form-group">
+              <label for="staffId">Staff ID</label>
+              <input type="text" class="form-control" id="staffId" placeholder="e.g. MAINT-001"/>
+            </div>
+            <div class="form-group">
+              <label for="staffPass">Password</label>
+              <input type="password" class="form-control" id="staffPass" placeholder="staff123"/>
+            </div>
+            <button class="submit-btn full-width" id="staffLoginBtn">Switch to Staff Portal 🔐</button>
+            <button type="button" class="link-btn" id="quickStaffSwitchBtn" style="margin-top:8px;">Use Demo Staff (MAINT-001)</button>
+          </div>
+        </div>
+
+        <!-- Shown when logged in as Staff -->
+        <div class="staff-dashboard" id="staffDashboard" style="display:none;">
+          <div class="staff-welcome">
+            <div class="staff-avatar-sm">👷</div>
+            <div class="staff-welcome-info">
+              <strong id="staffName">MAINT-001 – Maintenance Team A</strong>
+              <span>Active duty · Full administrative access</span>
+            </div>
+          </div>
+
+          <div class="staff-stats-row">
+            <div class="staff-stat-card blue"><span id="ssAssigned">0</span><label>Open Queue</label></div>
+            <div class="staff-stat-card orange"><span id="ssInProg">0</span><label>In Progress</label></div>
+            <div class="staff-stat-card green"><span id="ssDone">0</span><label>Completed</label></div>
+          </div>
+
+          <div class="two-col-layout">
+            <div>
+              <div class="section-header-row">
+                <h3>Assigned Complaints Queue</h3>
+              </div>
+              <div id="staffComplaintList" class="status-grid single-col"></div>
+            </div>
+
+            <aside class="card-surface broadcast-card">
+              <h3>📣 Broadcast Campus Alert</h3>
+              <p class="muted-text">Send a real-time notification and update the campus maintenance banner for all users.</p>
+              <form id="broadcastForm" class="report-form" style="padding:12px 0 0;">
+                <div class="form-group">
+                  <label for="alertTitleInput">Alert Title</label>
+                  <input type="text" id="alertTitleInput" class="form-control" placeholder="e.g. Gutter Cover Installation" required/>
+                </div>
+                <div class="form-group">
+                  <label for="alertMsgInput">Message</label>
+                  <textarea id="alertMsgInput" class="form-control" rows="3" placeholder="e.g. Block 37 drain maintenance scheduled at 5:00 PM today." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Live Notification 🔔</button>
+              </form>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ PAGE: FEEDBACK ══ -->
+      <section class="page" id="pageFeedback">
+        <div class="page-header-inner">
+          <button class="back-btn" data-nav="home">← Back</button>
+          <div>
+            <h2>Campus Cleanliness Feedback</h2>
+            <p>Rate maintenance speed, odour control &amp; drainage quality</p>
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="card-surface">
+            <div class="feedback-hero">
+              <div class="fb-emoji" id="fbEmoji">😐</div>
+              <p class="fb-prompt">How is the campus cleanliness today?</p>
+              <div class="star-row" id="starRow">
+                <span class="star" data-val="1">★</span>
+                <span class="star" data-val="2">★</span>
+                <span class="star" data-val="3">★</span>
+                <span class="star" data-val="4">★</span>
+                <span class="star" data-val="5">★</span>
+              </div>
+              <p class="fb-rating-label" id="fbRatingLabel">Tap a star to rate</p>
+            </div>
+
+            <form class="report-form" id="feedbackForm" novalidate>
+              <div class="form-group">
+                <label for="fbLocation">📍 Which area are you rating?</label>
+                <select id="fbLocation" class="form-control">
+                  <option value="">— Choose area —</option>
+                  <option>Block 36 Backside</option>
+                  <option>Block 37 Backside</option>
+                  <option>Block 38 Backside</option>
+                  <option>Food Court Area</option>
+                  <option>Main Drain Corridor</option>
+                  <option>Overall Campus</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>🧹 Rate Cleanliness Aspects</label>
+                <div class="aspect-ratings" id="aspectRatings">
+                  <div class="aspect-row"><span>Drainage condition</span><div class="mini-stars" data-aspect="drainage"></div></div>
+                  <div class="aspect-row"><span>Garbage disposal</span><div class="mini-stars" data-aspect="garbage"></div></div>
+                  <div class="aspect-row"><span>Maintenance speed</span><div class="mini-stars" data-aspect="speed"></div></div>
+                  <div class="aspect-row"><span>Staff responsiveness</span><div class="mini-stars" data-aspect="staff"></div></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>🏷️ Quick Tags</label>
+                <div class="tag-selector" id="tagSelector">
+                  <span class="fb-tag" data-tag="Good smell">👃 Good smell</span>
+                  <span class="fb-tag" data-tag="Clean gutters">✅ Clean gutters</span>
+                  <span class="fb-tag" data-tag="Fast response">⚡ Fast response</span>
+                  <span class="fb-tag" data-tag="Still smelly">😷 Still smelly</span>
+                  <span class="fb-tag" data-tag="Water stagnant">💧 Water stagnant</span>
+                  <span class="fb-tag" data-tag="Needs improvement">🔧 Needs improvement</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fbComment">💬 Additional Comments</label>
+                <textarea id="fbComment" class="form-control" rows="3" placeholder="Share your experience or suggestions…"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="fbName">🎓 Your Name (Optional)</label>
+                <input type="text" id="fbName" class="form-control" placeholder="e.g. Utkarsh Shingade"/>
+              </div>
+
+              <button type="submit" class="submit-btn" id="fbSubmitBtn">
+                <span>Submit Feedback</span><span class="btn-icon">⭐</span>
+              </button>
+            </form>
+
+            <div class="success-card" id="fbSuccessCard" style="display:none;">
+              <div class="success-anim">🌟</div>
+              <h3>Thank You!</h3>
+              <p>Your feedback helps improve campus cleanliness at LPU.</p>
+              <div class="success-actions">
+                <button class="track-btn" data-nav="home">Back to Home</button>
+                <button class="back-btn" id="fbAnotherBtn">Rate Another Area</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-header-row">
+              <h3>Recent Student Feedback</h3>
+            </div>
+            <div id="recentFeedback" class="complaints-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ PAGE: ABOUT ══ -->
+      <section class="page" id="pageAbout">
+        <div class="page-header-inner">
+          <button class="back-btn" data-nav="home">← Back</button>
+          <div>
+            <h2>About Project</h2>
+            <p>PID803 · Product Design Studio-II · CA-3</p>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <div class="about-logo">🌿</div>
+          <h3>Smart Campus Cleanliness</h3>
+          <p class="about-subtitle">Gutter &amp; Drainage Management System — Lovely Professional University</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-section card-surface">
+            <h4>📌 Problem Statement</h4>
+            <p>Open gutters, stagnant water, garbage accumulation, and bad odour behind Blocks 36, 37, and 38 near the food courts at LPU. Daily overflow and mosquito breeding make walking through the area uncomfortable.</p>
+          </div>
+
+          <div class="about-section card-surface">
+            <h4>💡 Physical + Digital Solution</h4>
+            <p>A combined approach of a <strong>physical removable steel gutter cover</strong> (with water-flow slots and lifting handle) and this <strong>digital complaint &amp; notification web portal</strong> enabling students and staff to report, track, and resolve maintenance issues rapidly.</p>
+          </div>
+
+          <div class="about-section card-surface">
+            <h4>🗺️ Information Architecture</h4>
+            <ul>
+              <li>🔐 Role-Based Login – Student &amp; Maintenance Staff authentication</li>
+              <li>🏠 Dashboard – Live KPIs, zone health &amp; recent activity</li>
+              <li>📢 Report a Problem – Photo upload, urgency &amp; description</li>
+              <li>📋 Complaint Status – 4-step progress tracker &amp; search</li>
+              <li>🗓️ Cleaning Schedule – Interactive calendar &amp; team roster</li>
+              <li>🔔 Notification System – Live alerts, filters &amp; desktop push</li>
+              <li>👷 Staff Portal – Assignment queue &amp; alert broadcaster</li>
+              <li>⭐ Feedback – Multi-aspect ratings &amp; community reviews</li>
+            </ul>
+          </div>
+
+          <div class="about-section card-surface">
+            <h4>👨‍🎓 Student &amp; Course Details</h4>
+            <table class="about-table">
+              <tr><td>Student Name</td><td>Utkarsh Ramesh Shingade</td></tr>
+              <tr><td>Roll No</td><td>7</td></tr>
+              <tr><td>Registration No</td><td>12304326</td></tr>
+              <tr><td>Course</td><td>Product Design Studio-II</td></tr>
+              <tr><td>Assessment</td><td>CA-3 (PID803)</td></tr>
+              <tr><td>University</td><td>Lovely Professional University</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="about-section card-surface" style="margin-top:16px;">
+          <h4>📐 End-to-End Task Flow</h4>
+          <div class="flow-steps">
+            <div class="flow-step">1<span>Sign In</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">2<span>Report Issue</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">3<span>Upload Photo</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">4<span>Live Alert Sent</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">5<span>Staff Updates</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">6<span>Resolved ✅</span></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button class="bottom-nav-btn active" data-page="home"><span class="bn-icon">🏠</span><span class="bn-label">Home</span></button>
+      <button class="bottom-nav-btn" data-page="status"><span class="bn-icon">📋</span><span class="bn-label">Status</span></button>
+      <button class="bottom-nav-btn fab" data-page="report" aria-label="Report problem"><span class="bn-icon">+</span></button>
+      <button class="bottom-nav-btn" data-page="schedule"><span class="bn-icon">🗓️</span><span class="bn-label">Schedule</span></button>
+      <button class="bottom-nav-btn" data-page="staff"><span class="bn-icon">👷</span><span class="bn-label">Staff</span></button>
+    </nav>
+  </div>
+</div>
+
+<!-- PHOTO LIGHTBOX MODAL -->
+<div class="modal-backdrop" id="photoModal" style="display:none;">
+  <div class="modal-box">
+    <button class="modal-close" id="closePhotoModal" aria-label="Close preview">✕</button>
+    <img id="modalPhotoImg" src="" alt="Complaint evidence"/>
+    <p id="modalPhotoCaption"></p>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+<div class="overlay" id="overlay"></div>
+<script src="app.js"></script>
+</body>
+</html>
