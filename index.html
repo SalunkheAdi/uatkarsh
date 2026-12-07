@@ -15,9 +15,212 @@
 <body>
 
 <!-- ══════════════════════════════════════════════════
+     PUBLIC WEBSITE HOME PAGE
+     ══════════════════════════════════════════════════ -->
+<div class="landing-page" id="landingPage">
+  <!-- Public Top Navbar -->
+  <header class="landing-nav">
+    <div class="landing-nav-inner">
+      <a href="#landingPage" class="landing-brand">
+        <span class="landing-brand-icon">🌿</span>
+        <div>
+          <strong>SmartCampus</strong>
+          <small>LPU Drainage Management</small>
+        </div>
+      </a>
+
+      <nav class="landing-links" aria-label="Home navigation">
+        <a href="#home-features">Features</a>
+        <a href="#home-zones">Live Zones</a>
+        <a href="#home-workflow">How It Works</a>
+        <a href="#home-about">About Project</a>
+      </nav>
+
+      <div class="landing-nav-actions">
+        <button type="button" class="ln-btn ghost" id="homeLoginBtn">Sign In</button>
+        <button type="button" class="ln-btn primary" id="homeRegisterBtn">Get Started →</button>
+        <button type="button" class="ln-btn primary" id="homeGoDashboardBtn" style="display:none;">Open Dashboard →</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="landing-hero">
+    <div class="landing-hero-bg"></div>
+    <div class="landing-container landing-hero-grid">
+      <div class="landing-hero-copy">
+        <div class="landing-pill">🏫 Lovely Professional University · PID803 CA-3</div>
+        <h1>Smart Campus <span class="gradient-text">Cleanliness</span> &amp; Drainage Portal</h1>
+        <p class="landing-hero-sub">
+          Combining a <strong>removable slotted steel gutter cover</strong> with an intelligent web portal so LPU students and maintenance teams can report, track, and resolve drainage issues around Blocks 36–38 &amp; the Food Court.
+        </p>
+        <div class="landing-hero-cta">
+          <button type="button" class="lh-btn primary" id="heroReportBtn">📢 Report a Problem</button>
+          <button type="button" class="lh-btn secondary" id="heroStaffBtn">👷 Staff Portal</button>
+          <a href="#home-features" class="lh-btn outline">Explore Features ↓</a>
+        </div>
+        <div class="landing-quick-demo">
+          <span>Quick Demo:</span>
+          <button type="button" class="qd-pill" id="homeDemoStudentBtn">🎓 Enter as Student</button>
+          <button type="button" class="qd-pill" id="homeDemoStaffBtn">👷 Enter as Staff</button>
+        </div>
+      </div>
+
+      <div class="landing-hero-panel">
+        <div class="lhp-header">
+          <span>📊 Live Campus Snapshot</span>
+          <span class="live-chip">● Active</span>
+        </div>
+        <div class="lhp-stats">
+          <div class="lhp-stat"><strong id="homeStatResolved">0</strong><span>Resolved</span></div>
+          <div class="lhp-stat"><strong id="homeStatActive">0</strong><span>Open Issues</span></div>
+          <div class="lhp-stat"><strong id="homeStatZones">5</strong><span>Zones Tracked</span></div>
+          <div class="lhp-stat"><strong id="homeStatRating">0★</strong><span>Avg Rating</span></div>
+        </div>
+        <div class="lhp-alert" id="homeAlertPreview">
+          <span>🔔</span>
+          <div>
+            <strong id="homeAlertTitle">Maintenance Alert</strong>
+            <p id="homeAlertBody">Scheduled cleaning – Block 36-38 area today at 4:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Campus Zones & Upcoming Schedule -->
+  <section class="landing-section" id="home-zones">
+    <div class="landing-container">
+      <div class="landing-sec-head">
+        <span class="sec-tag">Real-Time Monitoring</span>
+        <h2>Campus Drainage Zones &amp; Cleaning Schedule</h2>
+        <p>Live operational overview across key LPU hotspots behind Blocks 36, 37, 38, and the Food Court.</p>
+      </div>
+      <div class="landing-two-col">
+        <div class="card-surface">
+          <div class="panel-card-header">
+            <h3>📍 Zone Health Status</h3>
+            <span class="live-chip">● Live</span>
+          </div>
+          <div class="zone-list" id="homeZoneList"></div>
+        </div>
+        <div class="card-surface">
+          <div class="panel-card-header">
+            <h3>🗓️ Upcoming Maintenance Drives</h3>
+            <button type="button" class="link-btn" id="homeViewScheduleBtn">Full Calendar →</button>
+          </div>
+          <div class="schedule-list" id="homeSchedulePreview"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="landing-section alt-bg" id="home-features">
+    <div class="landing-container">
+      <div class="landing-sec-head">
+        <span class="sec-tag">Platform Capabilities</span>
+        <h2>Everything Needed for a Cleaner Campus</h2>
+        <p>Built for students to report problems in seconds and maintenance teams to resolve them transparently.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="fc-icon red">📢</div>
+          <h3>Instant Issue Reporting</h3>
+          <p>Log odour, stagnant water, overflowing drains, or garbage with urgency levels and photo uploads.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon blue">📋</div>
+          <h3>4-Step Progress Tracker</h3>
+          <p>Track every complaint through Submitted, Under Review, In Progress, and Completed stages.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon green">🔔</div>
+          <h3>Live Notification System</h3>
+          <p>Filterable in-app notification center, unread counters, toast alerts, and browser desktop push.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon orange">🔐</div>
+          <h3>Role-Based Login</h3>
+          <p>Dedicated Student and Maintenance Staff accounts with persistent sessions and demo access.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon purple">👷</div>
+          <h3>Staff Command Portal</h3>
+          <p>Manage open complaint queues, post supervisor update notes, and broadcast campus-wide alerts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon yellow">⭐</div>
+          <h3>Cleanliness Feedback</h3>
+          <p>Multi-aspect star ratings and quick tags help measure maintenance speed and odour control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hybrid Solution & Workflow -->
+  <section class="landing-section" id="home-workflow">
+    <div class="landing-container">
+      <div class="landing-sec-head">
+        <span class="sec-tag">Physical + Digital Design</span>
+        <h2>How the Smart Gutter System Works</h2>
+        <p>A holistic Product Design Studio-II solution pairing physical hardware with digital accountability.</p>
+      </div>
+      <div class="landing-two-col">
+        <div class="card-surface">
+          <h3>🔧 Physical &amp; Digital Components</h3>
+          <div class="system-components" style="margin-top:14px;">
+            <span class="component-tag physical">🔧 Removable Steel Gutter Cover</span>
+            <span class="component-tag physical">💧 Water-Flow Drainage Slots</span>
+            <span class="component-tag physical">🪝 Ergonomic Lifting Handle</span>
+            <span class="component-tag physical">🗑️ Strategic Dustbin Placement</span>
+            <span class="component-tag digital">📱 Responsive Web Portal</span>
+            <span class="component-tag digital">🔐 Student &amp; Staff Login</span>
+            <span class="component-tag digital">🔔 Live Notification Center</span>
+            <span class="component-tag digital">🗓️ Cleaning Schedule Roster</span>
+          </div>
+        </div>
+        <div class="card-surface">
+          <h3>📐 6-Step Resolution Flow</h3>
+          <div class="flow-steps" style="margin-top:14px;">
+            <div class="flow-step">1<span>Sign In</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">2<span>Report</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">3<span>Upload Photo</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">4<span>Alert Sent</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">5<span>Staff Fix</span></div><div class="flow-arrow">→</div>
+            <div class="flow-step">6<span>Resolved ✅</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Footer -->
+  <footer class="landing-footer" id="home-about">
+    <div class="landing-container landing-footer-inner">
+      <div>
+        <div class="landing-brand" style="color:#fff;margin-bottom:10px;">
+          <span class="landing-brand-icon">🌿</span>
+          <div>
+            <strong>SmartCampus Cleanliness</strong>
+            <small style="color:rgba(255,255,255,.7);">Lovely Professional University</small>
+          </div>
+        </div>
+        <p class="lf-desc">
+          CA-3 Project (PID803 · Product Design Studio-II) designed by <strong>Utkarsh Ramesh Shingade</strong> (Roll No: 7, Reg No: 12304326).
+        </p>
+      </div>
+      <div class="lf-actions">
+        <button type="button" class="lh-btn primary" id="footerLoginBtn">Sign In to Portal →</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
      AUTH / LOGIN SCREEN
      ══════════════════════════════════════════════════ -->
-<section class="auth-screen" id="authScreen">
+<section class="auth-screen" id="authScreen" style="display:none;">
   <div class="auth-bg-shapes">
     <div class="auth-orb orb-1"></div>
     <div class="auth-orb orb-2"></div>
@@ -74,6 +277,9 @@
 
     <!-- Login / Register Card -->
     <div class="auth-card">
+      <div class="auth-card-top">
+        <button type="button" class="link-btn" id="backToHomeBtn">← Back to Website Home</button>
+      </div>
       <div class="auth-tabs" role="tablist">
         <button type="button" class="auth-tab active" id="tabLogin" data-auth-tab="login">Sign In</button>
         <button type="button" class="auth-tab" id="tabRegister" data-auth-tab="register">Create Account</button>
@@ -197,6 +403,7 @@
     </ul>
 
     <div class="sidenav-bottom">
+      <button class="home-nav-btn" id="sideHomePageBtn">🌐 Website Home</button>
       <button class="logout-btn" id="sideLogoutBtn">🚪 Sign Out</button>
       <div class="sidenav-footer">
         <p><strong>PID803 – CA-3</strong> · LPU</p>
@@ -271,6 +478,7 @@
               <strong id="udFullName">Utkarsh Shingade</strong>
               <span id="udMeta">Student · 12304326</span>
             </div>
+            <button type="button" class="ud-item" id="topHomePageBtn">🌐 Website Home</button>
             <button type="button" class="ud-item" id="switchRoleBtn">🔄 Switch Account / Role</button>
             <button type="button" class="ud-item danger" id="topLogoutBtn">🚪 Sign Out</button>
           </div>

@@ -91,6 +91,7 @@ let bannerData = loadJson(STORAGE_KEYS.BANNER, {
 });
 
 let currentPage = 'home';
+let pendingRedirectPage = 'home';
 let authRole = 'student';
 let filterActive = 'All';
 let notifFilter = 'all';
@@ -183,32 +184,104 @@ function generateId() {
 /* ══════════════════════════════════════════════════
    AUTH SYSTEM
    ══════════════════════════════════════════════════ */
+function setAuthRole(role) {
+  authRole = role === 'staff' ? 'staff' : 'student';
+  qsa('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === authRole));
+  const isStaff = authRole === 'staff';
+  $('loginIdLabel').textContent = isStaff ? 'Staff ID / Email' : 'Registration No / Email';
+  $('loginId').placeholder = isStaff ? 'e.g. MAINT-001 or staff@lpu.in' : 'e.g. 12304326 or student@lpu.in';
+  $('regIdLabel').textContent = isStaff ? 'Staff ID' : 'LPU Registration No';
+  $('regUserId').placeholder = isStaff ? 'e.g. MAINT-002' : 'e.g. 12304326';
+}
+
+function setAuthTab(mode) {
+  const isLogin = mode !== 'register';
+  qsa('[data-auth-tab]').forEach(t => t.classList.toggle('active', t.dataset.authTab === (isLogin ? 'login' : 'register')));
+  $('loginForm').style.display = isLogin ? 'flex' : 'none';
+  $('registerForm').style.display = isLogin ? 'none' : 'flex';
+  $('loginError').style.display = 'none';
+  $('registerError').style.display = 'none';
+}
+
+function showLandingPage() {
+  renderLanding();
+  $('authScreen').style.display = 'none';
+  $('appShell').style.display = 'none';
+  $('landingPage').style.display = 'flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showAuthScreen(tab = 'login', role = 'student', redirectPage = 'home') {
+  pendingRedirectPage = redirectPage;
+  setAuthTab(tab);
+  setAuthRole(role);
+  $('landingPage').style.display = 'none';
+  $('appShell').style.display = 'none';
+  $('authScreen').style.display = 'flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showAppShell(page = 'home') {
+  applyAuthUI();
+  $('landingPage').style.display = 'none';
+  $('authScreen').style.display = 'none';
+  $('appShell').style.display = 'grid';
+  navigate(page);
+}
+
+function renderLanding() {
+  const resolved = complaints.filter(c => c.status === 'Completed').length;
+  const active = complaints.filter(c => c.status !== 'Completed').length;
+  const avg = feedback.length ? (feedback.reduce((s, f) => s + f.rating, 0) / feedback.length).toFixed(1) : '0.0';
+
+  $('homeStatResolved').textContent = resolved;
+  $('homeStatActive').textContent = active;
+  $('homeStatZones').textContent = CAMPUS_ZONES.length;
+  $('homeStatRating').textContent = `${avg}★`;
+  $('homeAlertTitle').textContent = bannerData.title;
+  $('homeAlertBody').textContent = bannerData.body;
+
+  $('homeZoneList').innerHTML = CAMPUS_ZONES.map(zone => {
+    const open = complaints.filter(c => c.location === zone && c.status !== 'Completed');
+    const hasCritical = open.some(c => c.urgency === 'Critical' || c.urgency === 'High');
+    const badgeCls = open.length === 0 ? 'ok' : hasCritical ? 'alert' : 'warn';
+    const badgeText = open.length === 0 ? 'Clean' : `${open.length} Open`;
+    return `
+      <div class="zone-item">
+        <div>
+          <strong>${escapeHtml(zone)}</strong>
+          <small>${open.length ? `Latest: ${escapeHtml(open[0].problem)}` : 'Gutter cover clear & flowing'}</small>
+        </div>
+        <span class="zone-badge ${badgeCls}">${badgeText}</span>
+      </div>
+    `;
+  }).join('');
+
+  $('homeSchedulePreview').innerHTML = upcomingSchedules.slice(0, 3).map(s => `
+    <div class="schedule-card">
+      <div class="sc-date-block"><span class="day-num">${escapeHtml(s.day)}</span><span class="day-mon">${escapeHtml(s.mon)}</span></div>
+      <div class="sc-info">
+        <strong>${escapeHtml(s.location)}</strong>
+        <span>🕐 ${escapeHtml(s.time)} · 👷 ${escapeHtml(s.team)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  const loggedIn = Boolean(currentUser);
+  $('homeLoginBtn').style.display = loggedIn ? 'none' : 'inline-flex';
+  $('homeRegisterBtn').style.display = loggedIn ? 'none' : 'inline-flex';
+  $('homeGoDashboardBtn').style.display = loggedIn ? 'inline-flex' : 'none';
+}
+
 function setupAuth() {
   // Tab switch: Login / Register
   qsa('[data-auth-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      qsa('[data-auth-tab]').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      const isLogin = btn.dataset.authTab === 'login';
-      $('loginForm').style.display = isLogin ? 'flex' : 'none';
-      $('registerForm').style.display = isLogin ? 'none' : 'flex';
-      $('loginError').style.display = 'none';
-      $('registerError').style.display = 'none';
-    });
+    btn.addEventListener('click', () => setAuthTab(btn.dataset.authTab));
   });
 
   // Role toggle
   qsa('.role-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      qsa('.role-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      authRole = btn.dataset.role;
-      const isStaff = authRole === 'staff';
-      $('loginIdLabel').textContent = isStaff ? 'Staff ID / Email' : 'Registration No / Email';
-      $('loginId').placeholder = isStaff ? 'e.g. MAINT-001 or staff@lpu.in' : 'e.g. 12304326 or student@lpu.in';
-      $('regIdLabel').textContent = isStaff ? 'Staff ID' : 'LPU Registration No';
-      $('regUserId').placeholder = isStaff ? 'e.g. MAINT-002' : 'e.g. 12304326';
-    });
+    btn.addEventListener('click', () => setAuthRole(btn.dataset.role));
   });
 
   // Show/hide password
@@ -295,10 +368,9 @@ function setupAuth() {
 function completeLogin(user, remember) {
   currentUser = { id: user.id, name: user.name, email: user.email, role: user.role };
   saveSession(currentUser, remember);
-  applyAuthUI();
-  $('authScreen').style.display = 'none';
-  $('appShell').style.display = 'grid';
-  navigate('home');
+  const target = pendingRedirectPage || 'home';
+  pendingRedirectPage = 'home';
+  showAppShell(target);
   showToast(`Welcome, ${user.name}`, `Signed in as ${user.role === 'staff' ? 'Maintenance Staff' : 'LPU Student'}.`, 'info');
 }
 
@@ -306,9 +378,8 @@ function logoutUser() {
   clearSession();
   $('userDropdown').style.display = 'none';
   $('notifPanel').style.display = 'none';
-  $('appShell').style.display = 'none';
-  $('authScreen').style.display = 'flex';
   $('loginPassword').value = '';
+  showLandingPage();
   showToast('Signed Out', 'You have been signed out safely.', 'info');
 }
 
@@ -951,6 +1022,20 @@ function renderRecentFeedback() {
    GLOBAL EVENT WIRING
    ══════════════════════════════════════════════════ */
 function wireEvents() {
+  // Landing page actions
+  $('homeLoginBtn').addEventListener('click', () => showAuthScreen('login', 'student', 'home'));
+  $('homeRegisterBtn').addEventListener('click', () => showAuthScreen('register', 'student', 'home'));
+  $('homeGoDashboardBtn').addEventListener('click', () => showAppShell('home'));
+  $('footerLoginBtn').addEventListener('click', () => currentUser ? showAppShell('home') : showAuthScreen('login', 'student', 'home'));
+  $('heroReportBtn').addEventListener('click', () => currentUser ? showAppShell('report') : showAuthScreen('login', 'student', 'report'));
+  $('heroStaffBtn').addEventListener('click', () => currentUser ? showAppShell('staff') : showAuthScreen('login', 'staff', 'staff'));
+  $('homeViewScheduleBtn').addEventListener('click', () => currentUser ? showAppShell('schedule') : showAuthScreen('login', 'student', 'schedule'));
+  $('homeDemoStudentBtn').addEventListener('click', () => completeLogin(DEFAULT_USERS[0], true));
+  $('homeDemoStaffBtn').addEventListener('click', () => completeLogin(DEFAULT_USERS[1], true));
+  $('backToHomeBtn').addEventListener('click', showLandingPage);
+  $('sideHomePageBtn').addEventListener('click', () => { closeSideNav(); showLandingPage(); });
+  $('topHomePageBtn').addEventListener('click', () => { $('userDropdown').style.display = 'none'; showLandingPage(); });
+
   $('menuBtn').addEventListener('click', openSideNav);
   $('closeNav').addEventListener('click', closeSideNav);
   $('overlay').addEventListener('click', closeSideNav);
@@ -1193,18 +1278,16 @@ function init() {
   updatePushButtonUI();
 
   renderHome();
+  renderLanding();
   renderStatus();
   renderSchedule();
   renderCalendar(calYear, calMonth);
   renderNotifications();
 
   if (currentUser) {
-    applyAuthUI();
-    $('authScreen').style.display = 'none';
-    $('appShell').style.display = 'grid';
+    showAppShell('home');
   } else {
-    $('authScreen').style.display = 'flex';
-    $('appShell').style.display = 'none';
+    showLandingPage();
   }
 }
 
